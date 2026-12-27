@@ -1,10 +1,32 @@
-> V9.5 | See [submission changes](SUBMISSION.md) and [judging configuration](README.md). Older milestones follow.
+# Twiggy Genie architecture
 
-> V9.4 | [Current changes, verification, setup and limitations](QA_V94.md). Prior release notes follow.
+## Request flow
 
-> **V8 RC2** — See [current changes, startup, evidence and limitations](QA_RC2.md). Earlier milestones below are historical.
+```mermaid
+flowchart TD
+  Web[Browser] -->|Chat| Agent[Genie agent]
+  Web -->|REST| API[FastAPI routes]
+  Agent -. Optional language assistance .-> Gemini[Gemini]
+  Client[External MCP client] -->|Bearer token| MCP[Streamable HTTP /mcp]
+  MCP --> Tools[Authenticated tools]
+  Agent --> Tools
+  Tools --> Commerce[Commerce rules and order simulator]
+  API --> Commerce
+  Commerce --> DB[(SQLite)]
+  Commerce -->|Order status events| Web
+```
 
-# Twiggy Genie V7 architecture
+## Data model
+
+- Users own saved addresses, carts, orders and chat sessions. Chat messages belong to a session.
+- Restaurants supply dishes. Cart items associate a dish and quantity with a cart. Order items record the purchase separately from the editable cart.
+- Order confirmations bind a preview to the account and cart. A cart edit invalidates the old preview. The server checks expiry and rejects replay.
+- Group orders have members and individual selections. The host imports selections into a cart before checkout.
+
+## Trade-offs
+
+SQLite simplifies setup and seeding. Local state can disappear after a free-host restart, so durable multi-instance deployment needs shared storage. Offline routing keeps the judging flow usable without a provider key but misses unfamiliar phrasing. Optional Gemini adds language flexibility and network latency. The commerce layer independently validates actions so a model reply cannot authorize checkout.
+
 
 ## Boundaries
 
