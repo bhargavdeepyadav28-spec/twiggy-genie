@@ -1,0 +1,45 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Database files
+*.db
+*.db-*
+*.sqlite*
+
+# Node.js
+node_modules/
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.zip
+*.pdf
+
+# Historical QA reports
+qa/*
+!qa/originals.sha256.txt
+
+# Internal development documentation
+docs/archive/
+docs/INTERVIEW_QUESTIONS.md
+docs/CODE_READING_ORDER.md
+docs/BACKEND_REFACTOR_REPORT.md
+docs/CODE_REFACTOR_REPORT.md
+docs/QA_SUMMARY.md
+
+# Keep only the current QA summary
+reports/*
+!reports/QA-V10.6.md
