@@ -1,4 +1,26 @@
-# Twiggy Genie | V10.6 checkpoint
+# Twiggy Genie
+
+[Live Genie demo](https://twiggy-genie-y4og.onrender.com) · [Judging instance](https://twiggy-genie-judging.onrender.com) · [Judging health](https://twiggy-genie-judging.onrender.com/api/health)
+
+## Hackathon judging
+
+Use the judging host for both token creation and MCP. The demo has a separate database and an expanded catalogue. All orders are simulated.
+
+- Streamable HTTP endpoint — `https://twiggy-genie-judging.onrender.com/mcp`
+- Core catalogue — 120 restaurants and 3,000 dishes. The health response also counts supported locations outside the seeded catalogue.
+- The free service can take a minute to wake up. Test accounts and carts are temporary. Use fictional profiles only.
+
+Run this in PowerShell to get a fresh test token without printing it.
+
+```powershell
+$base = 'https://twiggy-genie-judging.onrender.com'
+$profile = '{"diet":"veg","allergens":["peanuts"],"city":"Bengaluru","budget":500}'
+$token = (Invoke-RestMethod -Method Post -Uri "$base/api/eval/token" -ContentType 'application/json' -Body $profile).token
+```
+
+Set the MCP client's Authorization header to `Bearer <token>` using the returned token. Start with `view_cart`. Call `preview_order` and show the user the total before requesting confirmation. Only then pass the current confirmation ID to `place_order`. Preview again after any cart change.
+
+## Local setup
 
 Extract the project and open `Start Twiggy Genie.bat` on Windows. Use the URL printed by the launcher. For manual startup from this directory run `python -m pip install -r requirements.txt` then `python -m uvicorn backend.main:app --host 127.0.0.1 --port 8010`.
 
