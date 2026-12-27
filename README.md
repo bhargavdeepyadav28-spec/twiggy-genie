@@ -2,6 +2,22 @@
 
 [Live Genie demo](https://twiggy-genie-y4og.onrender.com) · [Judging instance](https://twiggy-genie-judging.onrender.com) · [Judging health](https://twiggy-genie-judging.onrender.com/api/health)
 
+## Test logins and feature status
+
+For the web app, sign up with a unique test email, a new password and a fictional address in Bengaluru. Sign in with those credentials. There is no shared password. For MCP, use the fresh test token procedure below. Never reuse a personal password.
+
+- Verified on the judging host on 27 December 2026: token issuance, discovery of 14 tools and an authenticated cart read.
+- Implemented: dish search, cart edits, confirmation, simulated tracking, cancellation and group ordering. The judging chat uses offline routing. Gemini is optional on the demo. Voice input depends on browser support and permissions.
+- Limits: no payments or real deliveries. Free hosting can sleep and reset local data. The full remote scenario suite was not verified.
+
+## AI usage log
+
+- Development: Claude assisted with code generation, Genie follow-ups, voice controls, refactoring, tests and documentation.
+- Debugging and release: ChatGPT and Codex assisted with catalogue corrections, deployment, MCP checks and submission documentation.
+- Runtime: Gemini can interpret conversational requests when configured. Backend code owns cart changes, validates constraints and checks confirmation before placement.
+
+For local configuration, copy [.env.example](.env.example) to an untracked .env file, generate a unique signing secret and keep optional provider keys private. See [architecture](ARCHITECTURE.md) for the data flow and trade-offs.
+
 ## Hackathon judging
 
 Use the judging host for both token creation and MCP. The demo has a separate database and an expanded catalogue. All orders are simulated.
